@@ -293,7 +293,7 @@
     .hero-form select {
       width: 100%;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 12px;/services
       padding: 14px 15px;
       font: inherit;
       color: var(--charcoal);
@@ -907,104 +907,109 @@
     </div>
   </div>
 
-  <section id="services" class="services">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">What We Do</span>
-        <h2>Accounting Services Built Around Real Client Needs</h2>
-        <p>
-          Whether you need clean records, tax strategy, or dependable financial guidance,
-          our services are designed to keep you organized and moving forward.
-        </p>
+  import { createFileRoute, Link } from "@tanstack/react-router";
+import { Check, Phone } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { business, services } from "@/lib/site-content";
+
+const title = "Accounting, Tax & Payroll Services | May Tax Inc, Fair Lawn NJ";
+const description =
+  "Bookkeeping, tax preparation, payroll, cash flow and outsourced controller services for Bergen County businesses and individuals. Fixed fees quoted up front.";
+
+export const Route = createFileRoute("/services")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+    ],
+  }),
+  component: ServicesPage,
+});
+
+function ServicesPage() {
+  return (
+    <>
+      {/* Dark page header */}
+      <section className="surface-ink">
+        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+          <p className="eyebrow text-gold">Services</p>
+          <h1 className="rule-gold mt-3 max-w-3xl text-4xl leading-tight text-ink-foreground sm:text-5xl">
+            Everything a growing business needs from an accountant
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
+            Pick the piece you need help with today. Most clients combine two or three, which is
+            usually cheaper and always less confusing than splitting the work between firms.
+          </p>
+        </div>
+      </section>
+
+      {/* Service list — one block per service, each with its own anchor id */}
+      <div className="mx-auto max-w-4xl px-5 py-16">
+        <div className="space-y-14">
+          {services.map((s, i) => (
+            <article key={s.slug} id={s.slug} className="scroll-mt-24">
+              <p className="eyebrow text-gold">{String(i + 1).padStart(2, "0")}</p>
+              <h2 className="mt-2 text-3xl text-foreground">{s.title}</h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{s.summary}</p>
+
+              <p className="mt-4 text-sm font-semibold text-foreground">
+                Best for: <span className="font-normal text-muted-foreground">{s.forWhom}</span>
+              </p>
+
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {s.bullets.map((b) => (
+                  <li
+                    key={b}
+                    className="flex items-start gap-2.5 rounded-md border border-border bg-card p-3 text-sm text-card-foreground shadow-card"
+                  >
+                    <Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
 
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon">📊</div>
-          <h3>Small Business Accounting</h3>
-          <p>
-            A clean, functional accounting system makes better decisions easier.
+      {/* Service areas + call to action */}
+      <section className="border-t border-border bg-secondary">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <h2 className="text-3xl text-foreground">Where we work</h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            Based in {business.street}, working with clients throughout Bergen County and remotely
+            across New Jersey.
           </p>
-          <ul>
-            <li>Monthly bookkeeping</li>
-            <li>Financial reporting</li>
-            <li>Account reconciliation</li>
-            <li>General ledger cleanup</li>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {business.serviceAreas.map((area) => (
+              <li
+                key={area}
+                className="rounded-full border border-border bg-card px-4 py-1.5 text-sm text-card-foreground"
+              >
+                {area}
+              </li>
+            ))}
           </ul>
-        </article>
 
-        <article class="service-card">
-          <div class="service-icon">📋</div>
-          <h3>Tax Planning & Preparation</h3>
-          <p>
-            Reduce surprises and make filing season feel more manageable with proactive support.
-          </p>
-          <ul>
-            <li>Individual tax returns</li>
-            <li>Business tax returns</li>
-            <li>Estimated taxes</li>
-            <li>Year-end planning</li>
-          </ul>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">💼</div>
-          <h3>Business Consulting</h3>
-          <p>
-            Financial insight that helps owners understand where they are and what comes next.
-          </p>
-          <ul>
-            <li>Cash flow guidance</li>
-            <li>Growth planning</li>
-            <li>Entity considerations</li>
-            <li>Financial decision support</li>
-          </ul>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">💰</div>
-          <h3>Cash Flow Management</h3>
-          <p>
-            Know what is coming in, what is going out, and where your pressure points are.
-          </p>
-          <ul>
-            <li>Expense review</li>
-            <li>Forecasting support</li>
-            <li>Margin visibility</li>
-            <li>Profitability guidance</li>
-          </ul>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">🧾</div>
-          <h3>Payroll Support</h3>
-          <p>
-            Reliable coordination and reporting support so payroll runs smoothly and accurately.
-          </p>
-          <ul>
-            <li>Payroll coordination</li>
-            <li>Compliance support</li>
-            <li>Reporting assistance</li>
-            <li>Employee payment organization</li>
-          </ul>
-        </article>
-
-        <article class="service-card">
-          <div class="service-icon">🏢</div>
-          <h3>Outsourced Controller</h3>
-          <p>
-            Strategic support for businesses that need more oversight without a full internal team.
-          </p>
-          <ul>
-            <li>Management reporting</li>
-            <li>Financial process review</li>
-            <li>Internal structure support</li>
-            <li>Higher-level accounting guidance</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Button asChild variant="gold" size="xl">
+              <a href={business.phoneHref}>
+                <Phone aria-hidden />
+                {business.phoneDisplay}
+              </a>
+            </Button>
+            <Button asChild variant="quiet" size="xl">
+              <Link to="/contact">Request a consultation</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 
   <section id="about">
     <div class="container about-grid">
