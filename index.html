@@ -1,923 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>May Tax Inc | Professional Accounting & Tax Services</title>
-  <meta
-    name="description"
-    content="Professional accounting, tax planning, bookkeeping, payroll, and business advisory services for individuals and businesses in Fair Lawn, NJ."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lato:wght@300;400;700&display=swap"
-    rel="stylesheet"
-  />
-  
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { 
-      (window.vaq = window.vaq || []).push(arguments); 
-    };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-
-  <style>
-    :root {
-      --gold: #b8860b;
-      --gold-dark: #976f08;
-      --charcoal: #232323;
-      --charcoal-2: #323232;
-      --text: #444;
-      --muted: #6e6e6e;
-      --border: #dfdfdf;
-      --white: #fff;
-      --soft: #f7f7f7;
-      --soft-2: #f3f1ec;
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      --radius: 18px;
-      --max-width: 1280px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Lato", sans-serif;
-      color: var(--text);
-      line-height: 1.65;
-      background: var(--white);
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: min(var(--max-width), calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    /* Header */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(35, 35, 35, 0.97);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 78px;
-      gap: 24px;
-    }
-
-    .logo {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: var(--gold);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      list-style: none;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--white);
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      border-radius: 999px;
-      transition: 0.25s ease;
-    }
-
-    .nav-links a:hover {
-      background: rgba(255, 255, 255, 0.08);
-    }
-
-    .nav-cta {
-      background: var(--gold);
-      color: var(--white);
-      font-weight: 700;
-    }
-
-    .nav-cta:hover {
-      background: var(--gold-dark);
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(rgba(25, 25, 25, 0.58), rgba(25, 25, 25, 0.58)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'%3E%3Crect fill='%23252525' width='1600' height='900'/%3E%3Crect x='120' y='120' width='1360' height='660' rx='24' fill='%23333333'/%3E%3Crect x='240' y='210' width='350' height='24' fill='%23555555'/%3E%3Crect x='240' y='260' width='540' height='18' fill='%23494949'/%3E%3Crect x='240' y='300' width='480' height='18' fill='%23494949'/%3E%3Crect x='980' y='210' width='260' height='320' rx='16' fill='%23404040'/%3E%3Crect x='1020' y='260' width='180' height='16' fill='%23606060'/%3E%3Crect x='1020' y='300' width='160' height='16' fill='%23606060'/%3E%3Crect x='1020' y='340' width='190' height='16' fill='%23606060'/%3E%3Crect x='1020' y='420' width='140' height='40' rx='8' fill='%23b8860b'/%3E%3C/svg%3E");
-      background-size: cover;
-      background-position: center;
-      min-height: 720px;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to right, rgba(0,0,0,0.18), rgba(0,0,0,0));
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 34px;
-      align-items: center;
-      padding: 72px 0;
-    }
-
-    .hero-copy {
-      color: var(--white);
-      max-width: 760px;
-    }
-
-    .hero-label {
-      display: inline-block;
-      background: rgba(184, 134, 11, 0.18);
-      color: #f4d37a;
-      border: 1px solid rgba(244, 211, 122, 0.3);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      margin-bottom: 18px;
-    }
-
-    .hero-copy h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(3.2rem, 7vw, 5.8rem);
-      line-height: 0.95;
-      margin-bottom: 16px;
-      font-weight: 700;
-    }
-
-    .hero-copy .subtitle {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 620px;
-      margin-bottom: 26px;
-    }
-
-    .hero-points {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .hero-points span {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      color: rgba(255, 255, 255, 0.92);
-      padding: 10px 14px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 22px;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: 0.25s ease;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: var(--gold);
-      color: var(--white);
-      box-shadow: var(--shadow);
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--white);
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .hero-form-wrap {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .hero-form {
-      width: 100%;
-      max-width: 430px;
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 24px;
-      padding: 30px;
-      box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-    }
-
-    .hero-form h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2rem;
-      color: var(--charcoal);
-      line-height: 1.05;
-      margin-bottom: 8px;
-    }
-
-    .hero-form p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 18px;
-    }
-
-    .hero-form form {
-      display: grid;
-      gap: 12px;
-    }
-
-    .hero-form input,
-    .hero-form textarea,
-    .hero-form select {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 12px;/services
-      padding: 14px 15px;
-      font: inherit;
-      color: var(--charcoal);
-      background: #fff;
-      outline: none;
-    }
-
-    .hero-form input:focus,
-    .hero-form textarea:focus,
-    .hero-form select:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
-    }
-
-    .hero-form button {
-      margin-top: 4px;
-      border: none;
-      cursor: pointer;
-      background: var(--charcoal);
-      color: var(--white);
-      border-radius: 999px;
-      padding: 15px 18px;
-      font-weight: 700;
-      transition: 0.25s ease;
-    }
-
-    .hero-form button:hover {
-      background: var(--charcoal-2);
-    }
-
-    /* Stats */
-    .stats {
-      margin-top: -54px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .stat-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-card strong {
-      display: block;
-      font-size: 1.4rem;
-      color: var(--charcoal);
-      margin-bottom: 6px;
-    }
-
-    .stat-card span {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Sections */
-    section {
-      padding: 82px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 760px;
-      margin: 0 auto 42px;
-    }
-
-    .section-label {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 1.6px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: inline-block;
-    }
-
-    .section-header h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      line-height: 1.05;
-      color: var(--charcoal);
-      margin-bottom: 14px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    /* Services */
-    .services {
-      background: var(--soft);
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .service-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      transition: 0.25s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .service-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: var(--soft-2);
-      color: var(--gold-dark);
-      display: grid;
-      place-items: center;
-      font-size: 1.4rem;
-      margin-bottom: 18px;
-    }
-
-    .service-card h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.7rem;
-      color: var(--charcoal);
-      margin-bottom: 10px;
-    }
-
-    .service-card p {
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .service-card ul {
-      padding-left: 18px;
-      color: var(--text);
-    }
-
-    .service-card li + li {
-      margin-top: 8px;
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 30px;
-      align-items: center;
-    }
-
-    .about-image {
-      min-height: 520px;
-      border-radius: 26px;
-      background:
-        linear-gradient(rgba(40, 40, 40, 0.18), rgba(40, 40, 40, 0.18)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Crect fill='%23ebe7df' width='900' height='900'/%3E%3Crect x='130' y='110' width='640' height='680' rx='24' fill='%23d9d1c3'/%3E%3Crect x='200' y='190' width='220' height='18' fill='%23b7aa93'/%3E%3Crect x='200' y='235' width='360' height='16' fill='%23c2b7a0'/%3E%3Crect x='200' y='275' width='310' height='16' fill='%23c2b7a0'/%3E%3Crect x='200' y='360' width='480' height='230' rx='16' fill='%23c9bda8'/%3E%3Crect x='230' y='405' width='160' height='14' fill='%23ac9b79'/%3E%3Crect x='230' y='445' width='220' height='14' fill='%23b7aa93'/%3E%3Crect x='230' y='485' width='260' height='14' fill='%23b7aa93'/%3E%3C/svg%3E");
-      background-size: cover;
-      background-position: center;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .about-content h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      line-height: 1.05;
-      color: var(--charcoal);
-      margin-bottom: 16px;
-    }
-
-    .about-content p {
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .about-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 24px;
-    }
-
-    .about-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 14px 16px;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-
-    .about-item strong {
-      color: var(--charcoal);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .about-check {
-      width: 32px;
-      height: 32px;
-      min-width: 32px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--white);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    /* Why Choose */
-    .why {
-      background: linear-gradient(180deg, #faf8f3 0%, #f3eee4 100%);
-    }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .why-card {
-      background: rgba(255,255,255,0.78);
-      border: 1px solid rgba(0,0,0,0.06);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-
-    .why-card h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.7rem;
-      color: var(--charcoal);
-      margin-bottom: 10px;
-    }
-
-    .why-card p {
-      color: var(--muted);
-    }
-
-    /* CTA */
-    .cta {
-      padding-top: 0;
-    }
-
-    .cta-box {
-      background: linear-gradient(135deg, #232323, #383838);
-      color: var(--white);
-      border-radius: 28px;
-      padding: 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      box-shadow: var(--shadow);
-    }
-
-    .cta-box h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2rem, 3vw, 3rem);
-      line-height: 1.05;
-      margin-bottom: 10px;
-    }
-
-    .cta-box p {
-      color: rgba(255,255,255,0.84);
-      max-width: 700px;
-    }
-
-    /* Contact */
-    .contact {
-      background: var(--soft);
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-
-    .contact-card,
-    .contact-form {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 30px;
-      box-shadow: var(--shadow);
-    }
-
-    .contact-card h3,
-    .contact-form h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2rem;
-      color: var(--charcoal);
-      margin-bottom: 14px;
-    }
-
-    .contact-card p {
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .contact-list {
-      display: grid;
-      gap: 14px;
-      margin-top: 20px;
-    }
-
-    .contact-list div {
-      padding: 14px 16px;
-      background: var(--soft);
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    .contact-list strong {
-      display: block;
-      color: var(--charcoal);
-      margin-bottom: 4px;
-    }
-
-    .contact-form form {
-      display: grid;
-      gap: 12px;
-    }
-
-    .contact-form input,
-    .contact-form textarea {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 15px;
-      font: inherit;
-      outline: none;
-    }
-
-    .contact-form textarea {
-      min-height: 140px;
-      resize: vertical;
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
-    }
-
-    .contact-form button {
-      border: none;
-      background: var(--gold);
-      color: var(--white);
-      border-radius: 999px;
-      padding: 15px 18px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.25s ease;
-    }
-
-    .contact-form button:hover {
-      background: var(--gold-dark);
-    }
-
-    /* Footer */
-    footer {
-      background: var(--charcoal);
-      color: rgba(255,255,255,0.8);
-      padding: 60px 0 26px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 30px;
-      margin-bottom: 28px;
-    }
-
-    .footer-brand {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2rem;
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-
-    .footer-brand span {
-      color: var(--gold);
-    }
-
-    .footer-col h4 {
-      color: var(--white);
-      margin-bottom: 12px;
-      font-size: 1rem;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-
-    .footer-col p,
-    .footer-col li,
-    .footer-col a {
-      color: rgba(255,255,255,0.74);
-      font-size: 0.95rem;
-    }
-
-    .footer-col ul {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.1);
-      padding-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.92rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 1100px) {
-      .hero-inner,
-      .about-grid,
-      .contact-grid,
-      .footer-grid,
-      .services-grid,
-      .why-grid,
-      .stats-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .hero-copy h1 {
-        max-width: 600px;
-      }
-    }
-
-    @media (max-width: 860px) {
-      .nav {
-        flex-direction: column;
-        justify-content: center;
-        padding: 14px 0;
-      }
-
-      .nav-links {
-        justify-content: center;
-      }
-
-      .hero {
-        min-height: auto;
-      }
-
-      .hero-inner,
-      .about-grid,
-      .contact-grid,
-      .footer-grid,
-      .services-grid,
-      .why-grid,
-      .stats-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-form-wrap {
-        justify-content: stretch;
-      }
-
-      .hero-form {
-        max-width: none;
-      }
-
-      .stats {
-        margin-top: 0;
-        padding-top: 0;
-      }
-
-      section {
-        padding: 68px 0;
-      }
-
-      .cta-box {
-        padding: 30px 24px;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .container {
-        width: min(var(--max-width), calc(100% - 24px));
-      }
-
-      .hero-copy h1 {
-        font-size: 3rem;
-      }
-
-      .hero-form,
-      .service-card,
-      .contact-card,
-      .contact-form,
-      .why-card {
-        padding: 22px;
-      }
-
-      .nav-links a {
-        padding: 10px 12px;
-        font-size: 0.82rem;
-      }
-
-      .logo {
-        font-size: 1.7rem;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#" class="logo">May<span>Tax</span> Inc</a>
-
-      <nav>
-        <ul class="nav-links">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#why">Why Us</a></li>
-          <li><a href="#contact" class="nav-cta">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <span class="hero-label">Trusted Accounting & Tax Support</span>
-        <h1>Take Hold of Higher Profits</h1>
-        <p class="subtitle">
-          May Tax Inc provides accounting, tax planning, bookkeeping, payroll,
-          and advisory services for individuals and businesses that want clear guidance,
-          better organization, and long-term financial confidence.
-        </p>
-
-        <div class="hero-points">
-          <span>Tax Preparation</span>
-          <span>Bookkeeping</span>
-          <span>Payroll Support</span>
-          <span>Business Advisory</span>
-        </div>
-
-        <div class="hero-buttons">
-          <a href="#contact" class="btn btn-primary">Request a Consultation</a>
-          <a href="#services" class="btn btn-secondary">View Services</a>
-        </div>
-      </div>
-
-      <div class="hero-form-wrap">
-        <div class="hero-form">
-          <h3>Request a Consultation</h3>
-          <p>
-            Fill out the form and someone from our team will reach out to discuss
-            your accounting or tax needs.
-          </p>
-
-          <form>
-            <input type="text" placeholder="Your Name" required />
-            <input type="tel" placeholder="Phone Number" required />
-            <input type="email" placeholder="Email Address" required />
-            <select>
-              <option value="">Select a Service</option>
-              <option>Tax Preparation</option>
-              <option>Bookkeeping</option>
-              <option>Payroll</option>
-              <option>Business Consulting</option>
-            </select>
-            <textarea placeholder="How can we help?"></textarea>
-            <button type="submit">Submit Request</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="stats">
-    <div class="container">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <strong>25+ Years</strong>
-          <span>Experience supporting clients with accounting and tax matters.</span>
-        </div>
-        <div class="stat-card">
-          <strong>Business Focused</strong>
-          <span>Practical support for startups, small businesses, and established firms.</span>
-        </div>
-        <div class="stat-card">
-          <strong>Year-Round Help</strong>
-          <span>Guidance that goes beyond filing season and one-time tasks.</span>
-        </div>
-        <div class="stat-card">
-          <strong>Fair Lawn, NJ</strong>
-          <span>Local service with professional standards and responsive communication.</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Phone } from "lucide-react";
-
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Clock, MapPin, Phone, ShieldCheck } from "lucide-react";
+
+import heroDesk from "@/assets/hero-desk.jpg";
+import aboutOffice from "@/assets/about-office.jpg";
+import { ConsultationForm } from "@/components/site/ConsultationForm";
 import { Button } from "@/components/ui/button";
-import { business, services } from "@/lib/site-content";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { business, faqs, process, services, trustPoints } from "@/lib/site-content";
 
-const title = "Accounting, Tax & Payroll Services | May Tax Inc, Fair Lawn NJ";
+const title = "Accountants in Fair Lawn, NJ | May Tax Inc";
 const description =
-  "Bookkeeping, tax preparation, payroll, cash flow and outsourced controller services for Bergen County businesses and individuals. Fixed fees quoted up front.";
+  "Bookkeeping, tax preparation, payroll and advisory for Bergen County businesses and families. Fixed fees, year-round support, free consultation.";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title },
@@ -926,285 +26,268 @@ export const Route = createFileRoute("/services")({
       { property: "og:description", content: description },
     ],
   }),
-  component: ServicesPage,
+  component: Home,
 });
 
-function ServicesPage() {
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  name: business.name,
+  description,
+  telephone: business.phoneDisplay,
+  email: business.email,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Fair Lawn",
+    addressRegion: "NJ",
+    addressCountry: "US",
+  },
+  areaServed: business.serviceAreas.map((a) => ({ "@type": "Place", name: a })),
+  openingHours: "Mo-Fr 09:00-17:00",
+  makesOffer: services.map((s) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name: s.title, description: s.summary },
+  })),
+};
+
+function Home() {
   return (
     <>
-      {/* Dark page header */}
-      <section className="surface-ink">
-        <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
-          <p className="eyebrow text-gold">Services</p>
-          <h1 className="rule-gold mt-3 max-w-3xl text-4xl leading-tight text-ink-foreground sm:text-5xl">
-            Everything a growing business needs from an accountant
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted">
-            Pick the piece you need help with today. Most clients combine two or three, which is
-            usually cheaper and always less confusing than splitting the work between firms.
-          </p>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      />
+
+      {/* Hero */}
+      <section className="relative overflow-hidden surface-ink">
+        <img
+          src={heroDesk}
+          alt=""
+          width={1600}
+          height={1200}
+          aria-hidden
+          className="absolute inset-0 size-full object-cover opacity-25"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/40" />
+
+        <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.05fr_460px] lg:items-center">
+          <div>
+            <p className="eyebrow inline-flex items-center gap-2 rounded-full border border-gold/40 px-3 py-1.5 text-gold">
+              <MapPin className="size-3.5" aria-hidden />
+              Fair Lawn, New Jersey
+            </p>
+
+            <h1 className="mt-6 text-4xl leading-[1.05] text-ink-foreground sm:text-5xl lg:text-6xl">
+              Clean books, lower tax bills,
+              <br />
+              <span className="text-gradient-gold">no April panic.</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
+              May Tax Inc handles accounting, tax preparation, payroll and planning for small
+              businesses and families across Bergen County — with fixed fees quoted up front and a
+              real person who answers the phone all year.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Button asChild variant="gold" size="xl">
+                <a href={business.phoneHref}>
+                  <Phone aria-hidden />
+                  {business.phoneDisplay}
+                </a>
+              </Button>
+              <Button asChild variant="onInk" size="xl">
+                <Link to="/services">
+                  See what we do
+                  <ArrowRight aria-hidden />
+                </Link>
+              </Button>
+            </div>
+
+            <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+              {[
+                `${business.yearsExperience} years of experience`,
+                "Fixed fees, quoted in writing",
+                "Behind on books? That's our specialty",
+                "Business and personal returns together",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2 text-sm text-ink-muted">
+                  <Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ConsultationForm />
         </div>
       </section>
 
-      {/* Service list — one block per service, each with its own anchor id */}
-      <div className="mx-auto max-w-4xl px-5 py-16">
-        <div className="space-y-14">
-          {services.map((s, i) => (
-            <article key={s.slug} id={s.slug} className="scroll-mt-24">
-              <p className="eyebrow text-gold">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="mt-2 text-3xl text-foreground">{s.title}</h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{s.summary}</p>
+      {/* Trust bar */}
+      <section className="border-y border-border bg-secondary">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:grid-cols-2 lg:grid-cols-4">
+          {trustPoints.map((t) => (
+            <div key={t.stat}>
+              <p className="font-display text-2xl text-foreground">{t.stat}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-              <p className="mt-4 text-sm font-semibold text-foreground">
-                Best for: <span className="font-normal text-muted-foreground">{s.forWhom}</span>
+      {/* Services */}
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <div className="max-w-2xl">
+          <p className="eyebrow text-gold">What we do</p>
+          <h2 className="rule-gold mt-3 text-3xl text-foreground sm:text-4xl">
+            Six services, one point of contact
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+            Most clients start with one thing — a return, a cleanup, a payroll headache — and stay
+            because everything else stops being a scramble.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <article
+              key={s.slug}
+              className="group flex flex-col rounded-lg border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:border-gold hover:shadow-elegant"
+            >
+              <h3 className="text-xl text-card-foreground">{s.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                {s.summary}
               </p>
-
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {s.bullets.map((b) => (
-                  <li
-                    key={b}
-                    className="flex items-start gap-2.5 rounded-md border border-border bg-card p-3 text-sm text-card-foreground shadow-card"
-                  >
-                    <Check className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
-                    {b}
-                  </li>
-                ))}
-              </ul>
+              <Link
+                to="/services"
+                hash={s.slug}
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors group-hover:text-gold"
+              >
+                Details
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
             </article>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Service areas + call to action */}
-      <section className="border-t border-border bg-secondary">
-        <div className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="text-3xl text-foreground">Where we work</h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Based in {business.street}, working with clients throughout Bergen County and remotely
-            across New Jersey.
+      {/* Process */}
+      <section className="surface-ink">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-gold">How it works</p>
+            <h2 className="rule-gold mt-3 text-3xl text-ink-foreground sm:text-4xl">
+              You'll know the plan and the price before we start
+            </h2>
+          </div>
+
+          <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            {process.map((p) => (
+              <li key={p.step} className="border-t border-ink-border pt-5">
+                <span className="font-display text-3xl text-gold">{p.step}</span>
+                <h3 className="mt-2 text-lg text-ink-foreground">{p.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{p.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* About teaser */}
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-20 lg:grid-cols-2 lg:items-center">
+        <img
+          src={aboutOffice}
+          alt="Accountant reviewing financial documents with a client at the May Tax Inc office"
+          width={1408}
+          height={1056}
+          loading="lazy"
+          className="w-full rounded-lg object-cover shadow-elegant"
+        />
+        <div>
+          <p className="eyebrow text-gold">Who you'll work with</p>
+          <h2 className="rule-gold mt-3 text-3xl text-foreground sm:text-4xl">
+            A local firm, not a call center
+          </h2>
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+            May Tax Inc has supported Fair Lawn businesses and families for over
+            {" "}
+            {business.yearsExperience} years. You work with the same person each time, you get plain
+            answers instead of jargon, and you can reach us in July as easily as in March.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {business.serviceAreas.map((area) => (
-              <li
-                key={area}
-                className="rounded-full border border-border bg-card px-4 py-1.5 text-sm text-card-foreground"
-              >
-                {area}
+          <ul className="mt-6 space-y-3">
+            {[
+              "Questions answered clearly, usually the same day",
+              "Advice specific to your business, not a template",
+              "Planning conversations before deadlines, not after",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5 text-sm text-foreground">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                {item}
               </li>
             ))}
           </ul>
+          <Button asChild variant="quiet" size="lg" className="mt-8">
+            <Link to="/about">
+              More about the firm
+              <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
+      </section>
 
-          <div className="mt-10 flex flex-wrap gap-3">
+      {/* FAQ */}
+      <section className="border-t border-border bg-secondary">
+        <div className="mx-auto max-w-3xl px-5 py-20">
+          <p className="eyebrow text-gold">Common questions</p>
+          <h2 className="rule-gold mt-3 text-3xl text-foreground sm:text-4xl">
+            The things people ask first
+          </h2>
+
+          <Accordion type="single" collapsible className="mt-10">
+            {faqs.map((f) => (
+              <AccordionItem key={f.q} value={f.q}>
+                <AccordionTrigger className="text-left font-display text-lg">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="surface-ink">
+        <div className="mx-auto max-w-6xl px-5 py-20 text-center">
+          <h2 className="mx-auto max-w-2xl text-3xl text-ink-foreground sm:text-4xl">
+            Let's get your accounting off your desk
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-muted">
+            One free consultation is usually enough to tell you what needs to happen and what it
+            will cost. {business.responseTime}
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild variant="gold" size="xl">
               <a href={business.phoneHref}>
                 <Phone aria-hidden />
-                {business.phoneDisplay}
+                Call {business.phoneDisplay}
               </a>
             </Button>
-            <Button asChild variant="quiet" size="xl">
-              <Link to="/contact">Request a consultation</Link>
+            <Button asChild variant="onInk" size="xl">
+              <Link to="/contact">Send a message</Link>
             </Button>
           </div>
+          <p className="mt-6 inline-flex items-center gap-2 text-sm text-ink-muted">
+            <Clock className="size-4 text-gold" aria-hidden />
+            {business.hours[0].days}, {business.hours[0].time}
+          </p>
         </div>
       </section>
     </>
   );
 }
 
-  <section id="about">
-    <div class="container about-grid">
-      <div class="about-image"></div>
-
-      <div class="about-content">
-        <span class="section-label">About May Tax Inc</span>
-        <h2>Professional Financial Guidance for Businesses and Individuals</h2>
-        <p>
-          May Tax Inc is here to meet the accounting and tax needs of clients in
-          Fair Lawn, NJ and surrounding areas. We help individuals and business owners
-          stay on top of bookkeeping, taxes, reporting, and financial planning with a
-          practical and dependable approach.
-        </p>
-        <p>
-          Our goal is to make financial management clearer, less stressful, and more useful.
-          Whether your needs are simple or more complex, you should have a firm that communicates
-          well, stays organized, and supports better decisions throughout the year.
-        </p>
-
-        <div class="about-list">
-          <div class="about-item">
-            <div class="about-check">✓</div>
-            <div>
-              <strong>Responsive communication</strong>
-              <span>Questions get answered clearly and promptly.</span>
-            </div>
-          </div>
-
-          <div class="about-item">
-            <div class="about-check">✓</div>
-            <div>
-              <strong>Customized support</strong>
-              <span>Advice tailored to your business or personal financial situation.</span>
-            </div>
-          </div>
-
-          <div class="about-item">
-            <div class="about-check">✓</div>
-            <div>
-              <strong>Long-term value</strong>
-              <span>Support that extends beyond tax deadlines into year-round planning.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="why" class="why">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Why Clients Choose Us</span>
-        <h2>A Better Accounting Experience Starts With Clarity</h2>
-        <p>
-          Good accounting support should feel organized, straightforward, and genuinely helpful.
-        </p>
-      </div>
-
-      <div class="why-grid">
-        <div class="why-card">
-          <h3>Clear Advice</h3>
-          <p>
-            We explain what matters in plain language, so you can make decisions with confidence.
-          </p>
-        </div>
-
-        <div class="why-card">
-          <h3>Detail-Oriented Work</h3>
-          <p>
-            Careful review and organized systems help reduce mistakes and improve visibility.
-          </p>
-        </div>
-
-        <div class="why-card">
-          <h3>Trusted Partnership</h3>
-          <p>
-            We aim to be a reliable resource for ongoing financial questions, planning, and growth.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta">
-    <div class="container">
-      <div class="cta-box">
-        <div>
-          <h2>Need a Stronger Handle on Your Accounting or Taxes?</h2>
-          <p>
-            Let’s talk about what you need and build a smoother, more organized process for your finances.
-          </p>
-        </div>
-        <a href="#contact" class="btn btn-primary">Get Started</a>
-      </div>
-    </div>
-  </section>
-
-    <section id="contact" class="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Contact Us</span>
-        <h2>Start the Conversation</h2>
-        <p>
-          Reach out today to discuss your tax, accounting, or bookkeeping needs.
-          We’re here to help individuals and businesses in Fair Lawn and throughout Bergen County.
-        </p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>May Tax Inc</h3>
-          <p>
-            Professional tax preparation, bookkeeping, payroll, and accounting
-            services for individuals and small businesses in Fair Lawn, NJ.
-          </p>
-
-          <div class="contact-list">
-            <div>
-              <strong>Phone</strong>
-              <span><a href="tel:2017947163">(201) 794-7163</a></span>
-            </div>
-            <div>
-              <strong>Email</strong>
-              <span>info@maytaxinc.com</span>
-            </div>
-            <div>
-              <strong>Office</strong>
-              <span>12-24 River Rd<br>Fair Lawn, NJ 07410</span>
-            </div>
-            <div>
-              <strong>Hours</strong>
-              <span>Monday – Friday, 9:00 AM – 5:00 PM</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-form">
-          <h3>Send a Message</h3>
-          <form>
-            <input type="text" placeholder="Full Name" required />
-            <input type="email" placeholder="Email Address" required />
-            <input type="tel" placeholder="Phone Number" />
-            <textarea placeholder="Tell us what you need help with"></textarea>
-            <button type="submit">Submit Inquiry</button>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <div class="footer-brand">May<span>Tax</span> Inc</div>
-          <p>
-            Professional tax preparation, accounting, and bookkeeping services
-            for individuals and businesses in Fair Lawn and Bergen County, NJ.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="#services">Tax Preparation</a></li>
-            <li><a href="#services">Bookkeeping</a></li>
-            <li><a href="#services">Payroll Support</a></li>
-            <li><a href="#services">Business Consulting</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <ul>
-            <li><a href="tel:2017947163">(201) 794-7163</a></li>
-            <li>info@maytaxinc.com</li>
-            <li>12-24 River Rd</li>
-            <li>Fair Lawn, NJ 07410</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© 2026 May Tax Inc. All Rights Reserved.</span>
-        <span>Serving Fair Lawn & Bergen County, NJ</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Vercel Web Analytics -->
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
-
-</body>
-</html>
+        
